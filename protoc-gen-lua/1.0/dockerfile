@@ -1,0 +1,19 @@
+# Base: Python 2.7
+FROM python:2.7-alpine
+
+# Base Env
+RUN apk update && apk upgrade 
+RUN apk add git lua-dev protoc
+RUN pip install protobuf
+
+# Clone git
+WORKDIR /opt/
+RUN git clone https://github.com/sean-lin/protoc-gen-lua.git
+
+# Copy Shell
+COPY ./buildproto.sh /usr/local/bin/buildproto.sh
+RUN chmod +x /usr/local/bin/buildproto.sh
+
+RUN mkdir -p /home/lua/
+WORKDIR /home/lua/
+CMD []

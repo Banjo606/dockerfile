@@ -1,0 +1,22 @@
+# 使用 Python 3.12 Alpine
+FROM python:3.12-alpine
+
+# 設定工作目錄
+WORKDIR /app
+
+# 1. 安裝系統依賴 (ffmpeg)
+# --no-cache 可以避免儲存暫存檔，進一步縮小 image 體積
+RUN apk add --no-cache ffmpeg
+
+# 2. 安裝 Python 套件
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 3. 複製程式碼
+COPY main.py .
+
+# 聲明 Flask 埠號
+EXPOSE 5000
+
+# 執行程式
+CMD ["python", "main.py"]
